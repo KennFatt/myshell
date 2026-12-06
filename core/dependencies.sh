@@ -66,6 +66,7 @@ mysqladmin_bin="$(path_of mysqladmin)"
 # EDITORS and IDEs
 nvim_bin="$(path_of nvim)"
 vim_bin="$(path_of vim)"
+zed_bin="$(path_of zed)"
 vscode_bin="$(path_of code-insiders)"
 cot_bin="$(path_of cot)"
 
@@ -100,7 +101,6 @@ trafilatura_bin="$(path_of trafilatura)"
 glow_bin="$(path_of glow)"
 
 # AGENT - AI coding agent CLIs and browser automation
-pi_bolt_bin="$(path_of pi-bolt)"
 agent_browser_bin="$(path_of agent-browser)"
 
 # CHROMIUM - special discovery with multi-binary fallback
@@ -121,12 +121,12 @@ MDS_CATEGORIES=(
 	"NETWORK:ufw_bin:iftop_bin:ss_bin:dig_bin:nslookup_bin:fail2ban_client_bin:wg_bin:systemctl_bin:journalctl_bin"
 	"DEV:git_bin:node_bin:go_bin:python3_bin:cargo_bin:pandoc_bin:gazu_bin:wrk_bin:objdump_bin:gcc_bin:nanoid_bin:uuidgen_bin"
 	"DATABASE:mysql_bin:mysqldump_bin:mysqladmin_bin"
-	"EDITORS:nvim_bin:vim_bin:vscode_bin:cot_bin"
+	"EDITORS:nvim_bin:vim_bin:zed_bin:vscode_bin:cot_bin"
 	"CONTAINER:docker_bin:podman_bin:podman_compose_bin:orbstackctl_bin"
 	"MEDIA:pngquant_bin:optipng_bin:ffmpeg_bin:qrencode_bin"
 	"CLIPBOARD:pbcopy_bin:xclip_bin:xsel_bin:wl_copy_bin"
 	"PACKAGE_MANAGERS:apt_get_bin:brew_bin:dnf_bin:pacman_bin:yay_bin"
 	"WEB:shot_scraper_bin:trafilatura_bin:glow_bin"
-	"AGENT:pi_bolt_bin:agent_browser_bin"
+	"AGENT:agent_browser_bin"
 	"SPECIAL:chromium_bin:jest_bin"
 )
