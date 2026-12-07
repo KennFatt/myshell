@@ -102,6 +102,7 @@ glow_bin="$(path_of glow)"
 
 # AGENT - AI coding agent CLIs and browser automation
 agent_browser_bin="$(path_of agent-browser)"
+pi_web_bin="$(path_of pi-web)"
 
 # CHROMIUM - special discovery with multi-binary fallback
 chromium_bin="$(
@@ -127,6 +128,6 @@ MDS_CATEGORIES=(
 	"CLIPBOARD:pbcopy_bin:xclip_bin:xsel_bin:wl_copy_bin"
 	"PACKAGE_MANAGERS:apt_get_bin:brew_bin:dnf_bin:pacman_bin:yay_bin"
 	"WEB:shot_scraper_bin:trafilatura_bin:glow_bin"
-	"AGENT:agent_browser_bin"
+	"AGENT:agent_browser_bin:pi_web_bin"
 	"SPECIAL:chromium_bin:jest_bin"
 )
