@@ -1,11 +1,11 @@
 #!/bin/sh
 
-# True when the editor behind $vscode_bin already has a running instance.
+# True when the editor behind $zed_bin already has a running instance.
 # macOS only: the main process lives at "<app>.app/Contents/MacOS/", while
 # helpers live under "<app>.app/Contents/Frameworks/".
-_vscode_running() {
+_zed_running() {
 	local cli link
-	cli="${vscode_bin:-}"
+	cli="${zed_bin:-}"
 	[ -n "$cli" ] && [ -n "${ps_bin:-}" ] || return 1
 
 	while [ -L "$cli" ]; do
@@ -28,15 +28,15 @@ _vscode_running() {
 	esac
 }
 
-# Open a file in the running VSCode instance, otherwise in $EDITOR,
+# Open a file in the running Zed instance, otherwise in $EDITOR,
 # otherwise print the path.
 editor-open() {
 	local file
 	file="${1:-}"
 	[ -n "$file" ] || return 1
 
-	if _vscode_running; then
-		"$vscode_bin" --reuse-window "$file"
+	if _zed_running; then
+		"$zed_bin" "$file"
 		return $?
 	fi
 
