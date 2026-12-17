@@ -141,3 +141,6 @@ if [[ -d $HOME/.agent-browser ]]; then
 	export AGENT_BROWSER_IDLE_TIMEOUT_MS=5000
 	export AGENT_BROWSER_SCREENSHOT_DIR="$HOME/.pi/agent-screenshots"
 fi
+
+## Pi
+export PI_OFFLINE=1
