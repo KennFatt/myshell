@@ -38,9 +38,9 @@ if [[ -f $podman_bin ]]; then
 	export DOCKER_HOST=unix:///run/user/1000/podman/podman.sock
 fi
 
-# OrbStack as a docker (MacOS)
-if [[ -x $orbstackctl_bin ]]; then
-	export DOCKER_HOST="unix://$HOME/.orbstack/run/docker.sock"
+# Kiri as a docker (MacOS)
+if [[ -x $HOME/.kiri/bin/kiri ]]; then
+	export DOCKER_HOST="unix://$HOME/.kiri/run/docker.sock"
 fi
 
 ## Python

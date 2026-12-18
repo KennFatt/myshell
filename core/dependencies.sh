@@ -74,7 +74,7 @@ cot_bin="$(path_of cot)"
 docker_bin="$(path_of docker)"
 podman_bin="$(path_of podman)"
 podman_compose_bin="$(path_of podman-compose)"
-orbstackctl_bin="$(path_of orbctl)"
+kiri_bin="$(path_of kiri)"
 
 # MEDIA - image and video processing
 pngquant_bin="$(path_of pngquant)"
@@ -123,7 +123,7 @@ MDS_CATEGORIES=(
 	"DEV:git_bin:node_bin:go_bin:python3_bin:cargo_bin:pandoc_bin:gazu_bin:wrk_bin:objdump_bin:gcc_bin:nanoid_bin:uuidgen_bin"
 	"DATABASE:mysql_bin:mysqldump_bin:mysqladmin_bin"
 	"EDITORS:nvim_bin:vim_bin:zed_bin:vscode_bin:cot_bin"
-	"CONTAINER:docker_bin:podman_bin:podman_compose_bin:orbstackctl_bin"
+	"CONTAINER:docker_bin:podman_bin:podman_compose_bin:kiri_bin"
 	"MEDIA:pngquant_bin:optipng_bin:ffmpeg_bin:qrencode_bin"
 	"CLIPBOARD:pbcopy_bin:xclip_bin:xsel_bin:wl_copy_bin"
 	"PACKAGE_MANAGERS:apt_get_bin:brew_bin:dnf_bin:pacman_bin:yay_bin"
