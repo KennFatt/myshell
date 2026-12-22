@@ -1,6 +1,6 @@
 #!/bin/sh
 
-pi() {
+_pi() {
 	case " ${NODE_OPTIONS:-} " in
 		*" --dns-result-order="*)
 			command pi --offline "$@"
@@ -10,3 +10,5 @@ pi() {
 			;;
 	esac
 }
+
+alias pi='_pi'
