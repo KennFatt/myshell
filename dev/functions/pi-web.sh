@@ -10,7 +10,7 @@ _pi_web_write_plist() {
 	# $1 is the RunAtLoad value (true or false). The plist snapshots the bin
 	# path and PATH because LaunchAgents start with a minimal environment;
 	# refreshing it on every command keeps it correct across upgrades.
-	local run_at_load bin_xml home_xml path_xml log_xml err_log_xml env_entries key value
+	local run_at_load program wrapper bin_xml home_xml path_xml log_xml err_log_xml env_entries key value
 	run_at_load="$1"
 	mkdir -p "$(dirname "$_pw_plist")" "$_pw_state_dir"
 	# Snapshot PORT / PI_WEB_* so the daemon honors shell configuration
@@ -27,7 +27,12 @@ _pi_web_write_plist() {
 	done <<ENV_EOF
 $(env)
 ENV_EOF
-	bin_xml="$(_pi_web_xml_escape "$_pw_bin")"
+	program="$_pw_bin"
+	wrapper="${XDG_CONFIG_HOME:-$HOME/.config}/pi-web/start.sh"
+	if [ -x "$wrapper" ]; then
+		program="$wrapper"
+	fi
+	bin_xml="$(_pi_web_xml_escape "$program")"
 	home_xml="$(_pi_web_xml_escape "$HOME")"
 	path_xml="$(_pi_web_xml_escape "$PATH:/opt/homebrew/bin:/usr/local/bin:$HOME/.bun/bin:/usr/bin:/bin")"
 	log_xml="$(_pi_web_xml_escape "$_pw_log")"
