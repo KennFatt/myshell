@@ -14,8 +14,34 @@ sharefile() {
 		return 1
 	fi
 
+	local protected=1
+	while [ "$#" -gt 0 ]; do
+		case "$1" in
+		--public)
+			protected=0
+			shift
+			;;
+		--auth | --private)
+			protected=1
+			shift
+			;;
+		--)
+			shift
+			break
+			;;
+		-*)
+			echo "Unknown option: $1"
+			echo "Usage: sharefile [--public | --auth] <file> [file ...]"
+			return 1
+			;;
+		*)
+			break
+			;;
+		esac
+	done
+
 	if [ "$#" -eq 0 ]; then
-		echo "Usage: sharefile <file> [file ...]"
+		echo "Usage: sharefile [--public | --auth] <file> [file ...]"
 		return 1
 	fi
 
@@ -27,10 +53,17 @@ sharefile() {
 		fi
 	done
 
-	local date_dir
+	local date_dir rel_dir remote_dir public_dir
 	date_dir="$(date +%Y%m%d)"
+	if [ "$protected" -eq 1 ]; then
+		rel_dir="p/$date_dir"
+	else
+		rel_dir="$date_dir"
+	fi
+	remote_dir="$SHAREFILE_REMOTE_BASE/$rel_dir"
+	public_dir="$SHAREFILE_PUBLIC_BASE/$rel_dir"
 
-	$ssh_bin "$SHAREFILE_REMOTE_HOST" "mkdir -p '$SHAREFILE_REMOTE_BASE/$date_dir'" 2>/dev/null || return 1
+	$ssh_bin "$SHAREFILE_REMOTE_HOST" "mkdir -p '$remote_dir'" 2>/dev/null || return 1
 
 	local urls original safe_filename id filename url
 	urls=""
@@ -54,11 +87,11 @@ sharefile() {
 		# prefix the ID to keep compound extensions (e.g. .user.js) intact
 		filename="$id-$safe_filename"
 
-		url="$SHAREFILE_PUBLIC_BASE/$date_dir/$filename"
+		url="$public_dir/$filename"
 
 		printf "Uploading %s... " "$original"
 
-		if rsync -a --quiet "$file" "$SHAREFILE_REMOTE_HOST:$SHAREFILE_REMOTE_BASE/$date_dir/$filename"; then
+		if rsync -a --quiet "$file" "$SHAREFILE_REMOTE_HOST:$remote_dir/$filename"; then
 			printf "done\n"
 			printf "%s\n\n" "$url"
 			urls="${urls}${url}"$'\n'
@@ -69,7 +102,7 @@ sharefile() {
 	done
 
 	$ssh_bin "$SHAREFILE_REMOTE_HOST" \
-		"restorecon -R '$SHAREFILE_REMOTE_BASE/$date_dir' 2>/dev/null || true" 2>/dev/null
+		"restorecon -R '$remote_dir' 2>/dev/null || true" 2>/dev/null
 
 	if command -v pbcopy >/dev/null 2>&1; then
 		printf "%s" "$urls" | pbcopy
